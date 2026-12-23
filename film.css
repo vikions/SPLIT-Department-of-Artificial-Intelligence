@@ -1,0 +1,160 @@
+body {
+  background: #0b1c1b;
+}
+.film {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 100svh;
+  min-height: 520px;
+  color: #f5f1de;
+  background: #030b0b;
+  text-align: center;
+}
+.still,
+.film:after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+}
+.still,
+.strip {
+  background: url(/chamber.png) center 52% / cover;
+}
+.still {
+  animation: push 32s ease-out both;
+}
+.film:after {
+  background:
+    linear-gradient(#000b, transparent 46%, transparent 58%, #010808ed),
+    radial-gradient(ellipse, transparent 46%, #0007);
+}
+.slate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 4vw;
+  padding: 3vh 0;
+  letter-spacing: 0.18em;
+  font-size: 11px;
+}
+.slate b {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 600 16px Arial;
+  letter-spacing: 0.18em;
+}
+.slate i {
+  width: 26px;
+  height: 26px;
+}
+.title,
+.enter {
+  position: absolute;
+  width: 100%;
+  padding: 0 18px;
+}
+.title {
+  top: 12%;
+  text-transform: uppercase;
+  animation: develop 2s both;
+  text-shadow: 0 3px 25px #0009;
+}
+.title h1 {
+  font: 400 min(14vw, 17vh)/1 Georgia;
+  letter-spacing: 0.38em;
+  text-indent: 0.38em;
+  margin: 0 0 1.6vh;
+}
+.title span {
+  font-size: clamp(10px, 1vw, 15px);
+  letter-spacing: 0.32em;
+}
+.enter {
+  bottom: 7%;
+  animation: develop 1s 0.45s both;
+}
+.enter p {
+  color: inherit;
+  font: italic clamp(18px, 1.65vw, 26px) Georgia;
+  margin: 0 auto 3vh;
+  max-width: 90%;
+}
+.enter button {
+  background: #eee9d6;
+  color: #122623;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 12px;
+  padding: 17px 30px;
+  border: 0;
+}
+.enter button:hover {
+  background: #ecc07a;
+}
+.enter button:focus:not(:focus-visible) {
+  outline: none;
+}
+.strip {
+  height: clamp(100px, 17vh, 200px);
+  margin-bottom: 24px;
+  border-block: 1px solid #738379;
+}
+header b {
+  cursor: pointer;
+}
+section {
+  animation: develop 0.55s both;
+}
+@keyframes push {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.075);
+  }
+}
+@keyframes develop {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .still {
+    background-size: 140% auto;
+    background-repeat: no-repeat;
+    mask-image: linear-gradient(
+      transparent 21%,
+      black 39%,
+      black 61%,
+      transparent 79%
+    );
+  }
+  .title {
+    top: 17%;
+  }
+  .slate span {
+    font-size: 9px;
+  }
+  .title span {
+    letter-spacing: 0.12em;
+  }
+  .enter {
+    bottom: 10%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .still,
+  .title,
+  .enter,
+  section {
+    animation: none;
+  }
+}

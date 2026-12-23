@@ -1,0 +1,12 @@
+.env*
+runtime*
+*.gguf
+*.jsonl
+.playwright-mcp/
+*.key
+*.pem
+*.pfx
+*.log
+.npmrc
+credentials*
+secrets*
